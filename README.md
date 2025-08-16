@@ -1,46 +1,264 @@
-# Getting Started with Create React App
+# Event Booking Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Modern React application for event booking with phone-based authentication.
 
-## Available Scripts
+## Technology Stack
 
-In the project directory, you can run:
+- **Framework**: React
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Icons**: react-icons
+- **Build Tool**: Create React App
+- **Package Manager**: npm
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Authentication
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- Phone-based OTP verification
+- Email signup alternative
+- Google OAuth integration (planned)
+- Forgot password functionality
 
-### `npm test`
+### Components
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Auth Components**:
 
-### `npm run build`
+   - Login
+   - SignUp (multi-step)
+   - ForgotPassword
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. **Common Components**:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   - IconInput (reusable input with icon)
+   - PasswordInput (with show/hide functionality)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Event Components**:
+   - EventCarousel
+   - HighDemandEvents
+   - AllEvents
+   - SuccessfulEvents
 
-### `npm run eject`
+## Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```
+src/
+├── components/
+│   ├── auth/
+│   │   ├── Login.tsx
+│   │   ├── SignUp.tsx
+│   │   └── ForgotPassword.tsx
+│   ├── common/
+│   │   ├── IconInput.tsx
+│   │   └── PasswordInput.tsx
+│   └── events/
+│       ├── EventCarousel.tsx
+│       └── ...
+├── styles/
+│   └── tailwind.css
+└── App.tsx
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Prerequisites
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+1. Node.js (v16 or higher)
+2. npm or yarn
+3. Backend service running (see backend/README.md)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Setup Instructions
 
-## Learn More
+1. **Install Dependencies**:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+   ```bash
+   npm install
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+2. **Environment Variables**:
+   Create a `.env` file in the root directory:
+
+   ```env
+   REACT_APP_API_URL=http://localhost:5000/api
+   ```
+
+3. **Start Development Server**:
+
+   ```bash
+   npm start
+   ```
+
+4. **Build for Production**:
+   ```bash
+   npm run build
+   ```
+
+## SignUp Flow Implementation
+
+### 1. Phone Signup Flow
+
+- **Step 1**: Initial Details
+  - Full Name (required)
+  - Email Address (required)
+  - Phone Number (10 digits)
+- **Step 2**: OTP Verification
+
+  - 6-digit OTP input
+  - 5-minute validity
+  - Resend option (TODO)
+
+- **Step 3**: Password Setup
+  - Password (min 6 characters)
+  - Confirm Password
+
+### 2. Email Signup Flow
+
+- Single step form with:
+  - Full Name
+  - Email Address
+  - Password
+  - Confirm Password
+
+### 3. Google Signup (Planned)
+
+- OAuth 2.0 integration
+- Profile information retrieval
+
+## Backend Integration
+
+### API Integration
+
+```typescript
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000/api";
+
+// Send OTP
+const sendOTP = async (phone: string) => {
+  const response = await fetch(`${API_URL}/otp/send`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ phone }),
+  });
+  return response.json();
+};
+
+// Verify OTP
+const verifyOTP = async (phone: string, otp: string) => {
+  const response = await fetch(`${API_URL}/otp/verify`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ phone, otp }),
+  });
+  return response.json();
+};
+```
+
+## Form Validation
+
+### Phone Number Validation
+
+- 10 digits required
+- Auto-formatting (TODO)
+- Country code handling (+91 for India)
+
+### Email Validation
+
+- Format validation using regex
+- Required field validation
+
+### Password Validation
+
+- Minimum 6 characters
+- Match confirmation
+- Strength indicators (TODO)
+
+## UI Components
+
+### IconInput
+
+Reusable input component with:
+
+- Icon support
+- Error handling
+- Custom styling
+- Accessibility features
+
+### PasswordInput
+
+Extended IconInput with:
+
+- Show/Hide password toggle
+- Password strength meter (TODO)
+- Security recommendations (TODO)
+
+## Error Handling
+
+1. **Form Validation Errors**:
+
+   - Field-level error messages
+   - Form-level validation
+   - Real-time validation
+
+2. **API Errors**:
+
+   - Connection errors
+   - Server errors
+   - Validation errors
+
+3. **User Feedback**:
+   - Loading states
+   - Success messages
+   - Error notifications
+
+## State Management
+
+Currently using React's built-in state management:
+
+- Local state with useState
+- Form data management
+- Error state handling
+- Loading state management
+
+Future improvements:
+
+- Consider Redux/Context for global state
+- Implement persistent storage
+- Add session management
+
+## Styling
+
+Using Tailwind CSS for:
+
+- Responsive design
+- Custom color scheme
+- Component styling
+- Dark mode support (TODO)
+
+## Future Improvements
+
+1. **Authentication**:
+
+   - Add biometric authentication
+   - Implement 2FA
+   - Add social login options
+
+2. **User Experience**:
+
+   - Add form persistence
+   - Implement auto-save
+   - Add progress indicators
+   - Improve error messages
+
+3. **Performance**:
+
+   - Add lazy loading
+   - Implement caching
+   - Optimize bundle size
+
+4. **Testing**:
+
+   - Add unit tests
+   - Add integration tests
+   - Add E2E tests
+
+5. **Accessibility**:
+   - Add ARIA labels
+   - Improve keyboard navigation
+   - Add screen reader support

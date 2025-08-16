@@ -1,25 +1,28 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router } from "react-router-dom";
+import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
+import EventCarousel from "./components/home/EventCarousel";
+import HighDemandEvents from "./components/home/HighDemandEvents";
+import AllEvents from "./components/home/AllEvents";
+import SuccessfulEvents from "./components/home/SuccessfulEvents";
+import AuthRoutes from "./routes/AuthRoutes";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-grow">
+          <AuthRoutes />
+          <EventCarousel />
+          <HighDemandEvents />
+          <AllEvents />
+          <SuccessfulEvents />
+        </main>
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
